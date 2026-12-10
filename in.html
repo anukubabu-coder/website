@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Comprehensive Appraisal System (128 Points / 100%)</title>
+    <style>
+        :root {
+            --page-bg: #f0f4f8;
+            --th-bg: #1a365d;
+            --th-color: #ffffff;
+            --card-bg: #ffffff;
+            --text-main: #2d3748;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--page-bg);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+        }
+
+        .auth-card {
+            max-width: 460px;
+            margin: 60px auto;
+            background: var(--card-bg);
+            padding: 35px;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        h2, h3 {
+            text-align: center;
+            color: #1a365d;
+            margin-top: 0;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            color: #4a5568;
+        }
+
+        input[type="text"], input[type="password"], input[type="url"], select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #cbd5e0;
+            border-radius: 5px;
+            box-sizing: border-box;
+            font-size: 14px;
+            background-color: #fff;
+        }
+
+        .btn {
+            width: 100%;
+            background-color: #3182ce;
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn:hover { background-color: #2b6cb0; }
+        .btn:disabled { background-color: #a0aec0; cursor: not-allowed; }
+        p { text-align: center; margin-top: 15px; font-size: 14px; }
+        a { color: #3182ce; text-decoration: none; font-weight: bold; cursor: pointer; }
+
+        .alert {
+            padding: 12px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            font-weight: bold;
+            font-size: 14px;
+            text-align: center;
+        }
+        .alert-danger { background-color: #fed7d7; color: #9b2c2c; }
+        .alert-success { background-color: #c6f6d5; color: #22543d; }
+        .alert-info { background-color: #bee3f8; color: #2a4365; }
+
+        .workspace-container {
+            display: none;
+            max-width: 1920px;
+            margin: 30px auto;
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+        }
+
+        header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 3px solid #e2e8f0;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+
+        .user-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .role-badge {
+            color: white;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .btn-logout { background-color: #e53e3e; width: auto; padding: 8px 18px; margin-left: 8px; }
+        .btn-logout:hover { background-color: #c53030; }
+
+        .btn-review-toggle { background-color: #4a5568; width: auto; padding: 8px 18px; }
+        .btn-review-toggle:hover { background-color: #2d3748; }
+
+        .btn-sync { background-color: #2b6cb0; width: auto; padding: 8px 16px; margin-right: 6px; }
+        .btn-sync:hover { background-color: #1a365d; }
+
+        .control-panel {
+            background: #edf2f7;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 18px;
+        }
+
+        .excel-meta-table {
+            width: auto;
+            min-width: 440px;
+            max-width: 650px;
+            border-collapse: collapse;
+            margin: 0 0 18px 0;
+            background-color: #ffffff;
+        }
+
+        .excel-meta-table td {
+            border: 1px solid #8c9ba5;
+            padding: 6px 10px;
+            font-size: 13px;
+            vertical-align: middle;
+        }
+
+        .excel-meta-label {
+            font-weight: 600;
+            color: #1a365d;
+            background-color: #f8fafc;
+            white-space: nowrap;
+            width: 175px;
+        }
+
+        .excel-meta-input {
+            width: 100%;
+            border: none;
+            background: transparent;
+            font-size: 13px;
+            font-family: inherit;
+            color: #1a202c;
+            padding: 2px 4px;
+            box-sizing: border-box;
+        }
+
+        .excel-meta-input:focus {
+            outline: 1px solid #3182ce;
+            background-color: #fffbeb;
+        }
+
+        .table-wrap {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .appraisal-main-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            min-width: 1300px;
+        }
+
+        .appraisal-main-table th,
+        .appraisal-main-table td {
+            border: 1px solid #cbd5e0;
+            padding: 12px;
+            text-align: left;
+            vertical-align: top;
+            font-size: 13px;
+        }
+
+        .appraisal-main-table th,
+        .appraisal-main-table thead th,
+        .appraisal-main-table th.supervisor-col {
+            background-color: var(--th-bg) !important;
+            color: var(--th-color) !important;
+            position: sticky;
+            top: 0;
+            z-index: 2;
+        }
+
+        .appraisal-main-table th.supervisor-col,
+        .appraisal-main-table td.supervisor-col {
+            min-width: 260px;
+            width: 20%;
+        }
+
+        .appraisal-main-table td.supervisor-col input[type="text"] {
+            padding: 7px 9px;
+            font-size: 12.5px;
+        }
+
+        .appraisal-main-table tr:nth-child(even) { background-color: #f7fafc; }
+        .focus-header { background-color: #ebf8ff; font-weight: bold; color: #2b6cb0; text-align: center; }
+
+        textarea {
+            width: 100%;
+            padding: 8px 10px;
+            border: 1px solid #cbd5e0;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-family: inherit;
+            font-size: 12.5px;
+            min-height: 76px;
+            resize: vertical;
+        }
+
+        .staff-field { background-color: #f7fafc; min-width: 220px; }
+        .supervisor-col { background-color: #fffaf0; }
+
+        .hidden-col {
+            display: none !important;
+        }
+
+        .total-points-box {
+            margin-top: 22px;
+            padding: 18px 22px;
+            background-color: #ebf8ff;
+            border: 2px solid #3182ce;
+            border-radius: 8px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .total-points-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            align-items: center;
+        }
+
+        .point-pill {
+            background: #ffffff;
+            border: 1px solid #dd6b20;
+            border-radius: 6px;
+            padding: 10px 16px;
+            font-size: 14px;
+        }
+
+        .point-pill strong {
+            color: #9c4221;
+            font-size: 16px;
+        }
+
+        .percentage-pill {
+            background: #f0fff4;
+            border: 2px solid #2f855a;
+            border-radius: 6px;
+            padding: 10px 18px;
+            font-size: 14.5px;
+        }
+
+        .percentage-pill strong {
+            color: #22543d;
+            font-size: 17px;
+        }
+
+        .btn-submit {
+            background-color: #38a169;
+            width: auto;
+            padding: 12px 45px;
+            float: right;
+            margin-top: 20px;
+        }
+        .btn-submit:hover { background-color: #2f855a; }
+
+        .view-link {
+            display: inline-block;
+            margin-top: 4px;
+            font-size: 11px;
+            color: #3182ce;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="registerPage" class="auth-card">
+        <h2>System Registration</h2>
+        <div id="registerAlert"></div>
+        <form id="registerForm">
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" id="regName" required placeholder="Enter your full name">
+            </div>
+            <div class="form-group">
+                <label>Position Title</label>
+                <input type="text" id="regPosition" placeholder="e.g., Teacher PT - A or Administrative Assistant">
+            </div>
+            <div class="form-group">
+                <label>EID / ID No:</label>
+                <input type="text" id="regEid" placeholder="Enter EID / ID No">
+            </div>
+            <div class="form-group">
+                <label>Username / Email</label>
+                <input type="text" id="regUsername" required placeholder="Create unique username">
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="regPassword" required placeholder="Create portal password">
+            </div>
+            <div class="form-group">
+                <label>Register As Role:</label>
+                <select id="regRole" required>
+                    <option value="Teacher">Teacher</option>
+                    <option value="NonTeaching">Non-Teaching Staff</option>
+                    <option value="Principal">Principal (Supervisor)</option>
+                    <option value="VicePrincipal">Vice Principal (Supervisor)</option>
+                </select>
+            </div>
+            <button type="submit" id="regSubmitBtn" class="btn">Register Profile</button>
+        </form>
+        <p>Already registered? <a onclick="showPage('loginPage')">Login here</a></p>
+    </div>
+
+    <div id="loginPage" class="auth-card" style="display:none;">
+        <h2>Portal Login</h2>
+        <div id="loginAlert"></div>
+        <form id="loginForm">
+            <div class="form-group">
+                <label>Username Account</label>
+                <input type="text" id="loginUsername" required placeholder="Enter username">
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="loginPassword" required placeholder="Enter password">
+            </div>
+            <button type="submit" id="loginSubmitBtn" class="btn">Log In</button>
+        </form>
+        <p>New user? <a onclick="showPage('registerPage')">Register here</a></p>
+    </div>
+
+    <div id="dashboardPage" class="workspace-container">
+        <header>
+            <div class="user-meta">
+                <h2>Welcome, <span id="userDisplayName">User</span></h2>
+                <span id="viewBadge" class="role-badge">Loading...</span>
+            </div>
+            <div>
+                <button type="button" class="btn btn-sync" onclick="manualRefreshFromDB()">Refresh Cloud Data</button>
+                <button type="button" id="toggleReviewBtn" class="btn btn-review-toggle" onclick="toggleStaffReviewFields()" style="display:none;">See Supervisor Rating</button>
+                <button type="button" class="btn btn-logout" onclick="logout()">Logout Portal</button>
+            </div>
+        </header>
+
+        <div id="supervisorControlPanel" class="control-panel" style="display: none;">
+            <strong id="supervisorPanelLabel">Select Submitted Staff Entry Record for Supervisor Rating:</strong>
+            <select id="staffSubmissionDropdown" onchange="loadStaffSubmissionToForm(this.value)" style="margin-top:8px; width:auto; min-width:340px;">
+                <option value="">-- Choose Teacher or Non-Teaching Record --</option>
+            </select>
+        </div>
+
+        <h3>Comprehensive Performance Appraisal Workspace</h3>
+        <p id="contextInstruction">Loading dynamic instruction prompts...</p>
+
+        <form id="appraisalForm">
+            <input type="hidden" name="Submission_ID" id="metaSubmissionId">
+            <input type="hidden" name="Staff_Name" id="metaStaffName">
+            <input type="hidden" name="Staff_Category" id="metaStaffCategory">
+            <input type="hidden" name="Supervisor_Name" id="metaSupervisorName">
+            <input type="hidden" name="Supervisor_Role" id="metaSupervisorRole">
+            <input type="hidden" name="Timestamp" id="metaDate">
+            <input type="hidden" name="Submission_Status" id="metaRoleActive">
+
+            <input type="hidden" name="Supervisor_Total_Points" id="hiddenSupervisorTotalPoints" value="0">
+            <input type="hidden" name="Supervisor_Percentage_Out_Of_100" id="hiddenSupervisorPercentage" value="0%">
+            <input type="hidden" name="Max_Possible_Points" id="hiddenMaxPoints" value="128">
+
+            <table class="excel-meta-table">
+                <tbody>
+                    <tr>
+                        <td class="excel-meta-label">Name:</td>
+                        <td><input type="text" name="Header_Name" id="headerStaffName" class="excel-meta-input" placeholder="Enter staff name"></td>
+                    </tr>
+                    <tr>
+                        <td class="excel-meta-label">Staff Category:</td>
+                        <td><input type="text" name="Header_Staff_Category" id="headerStaffCategory" class="excel-meta-input" placeholder="Teacher / Non-Teaching Staff"></td>
+                    </tr>
+                    <tr>
+                        <td class="excel-meta-label">Position Title:</td>
+                        <td><input type="text" name="Header_Position_Title" id="headerPositionTitle" class="excel-meta-input" placeholder="e.g., Teacher PT - A"></td>
+                    </tr>
+                    <tr>
+                        <td class="excel-meta-label">EID:</td>
+                        <td><input type="text" name="Header_EID" id="headerEid" class="excel-meta-input" placeholder="Enter EID"></td>
+                    </tr>
+                    <tr>
+                        <td class="excel-meta-label">Appraisal Period:</td>
+                        <td><input type="text" name="Header_Appraisal_Period" id="headerAppraisalPeriod" class="excel-meta-input" value="2026"></td>
+                    </tr>
+                    <tr>
+                        <td class="excel-meta-label">Rated By (Supervisor):</td>
+                        <td><input type="text" name="Header_Supervisor_Rated_By" id="headerRatedBy" class="excel-meta-input" placeholder="Principal / Vice Principal" readonly></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="table-wrap">
+                <table class="appraisal-main-table">
+                    <thead>
+                        <tr>
+                            <th width="3%">S.No</th>
+                            <th width="11%">Focus Area</th>
+                            <th width="14%">Goal</th>
+                            <th width="18%">Action Plan</th>
+                            <th width="18%">Indicator of success / KPIs</th>
+                            <th width="18%" class="staff-field">Individual Reporting (Staff Entry)</th>
+                            <th width="18%" class="supervisor-col" id="supervisorColHeader">Supervisor Rating</th>
+                        </tr>
+                    </thead>
+                    <tbody id="appraisalTableBody"></tbody>
+                </table>
+            </div>
+
+            <div class="total-points-box" id="totalPointsSummary">
+                <div>
+                    <strong style="font-size: 16px; color: #1a365d;">Supervisor Rating Summary (32 Rows &times; 4 Max = 128 Points &rarr; Out of 100%)</strong>
+                    <div id="pointsBoxSubtext" style="font-size: 12px; color: #4a5568;">Percentage = (Supervisor Points &divide; 128) &times; 100.</div>
+                </div>
+                <div class="total-points-grid">
+                    <div class="point-pill" id="supervisorScorePill" style="background: #fffaf0;">
+                        Supervisor Total Points: <strong id="supervisorTotalDisplay">0 / 128</strong>
+                    </div>
+                    <div class="percentage-pill" id="overallPercentagePill">
+                        Final Score (Out of 100%): <strong id="finalPercentageDisplay">0%</strong>
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-submit" id="submitBtnText">Submit</button>
+        </form>
+    </div>
+
+    <script>
+        const GOOGLE_DB_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxEaY0IY4U1plnUZpK59WNBkX03pfWBH0jw3mIi3iOpAwnFp9L9hlc8MaSk9q9lSBHb/exec";
+
+        const SHEETMONKEY_STAFF_URL = "https://api.sheetmonkey.io/form/4vBP5K3FgrrXmbMVS9Uw9q";
+        const SHEETMONKEY_SUPERVISOR_URL = "https://api.sheetmonkey.io/form/xkQEWJ8S9QdP3VRcEWXMFT";
+
+        const MAX_POINTS = 128;
+
+        let loggedInUser = null;
+        let staffReviewModeActive = false;
+        let cloudUsersDB = {};
+        let cloudSubmissionsDB = [];
+
+        const appraisalDataset = [
+            { id: 1, area: "Cerebral Area of development", goal: "Improving Academic performance of learners", plan: "Plan & use diverse teaching methods to accommodate different learning styles", kpi: "Increased the mean marks by at least 5 compared to the previous year in the respective subject" },
+            { id: 2, area: "Cerebral Area of development", goal: "Improving Academic performance of learners", plan: "Maintain progressive competency based teaching, assessment & evaluation", kpi: "At least 90% competency based teaching and assessment done" },
+            { id: 3, area: "Cerebral Area of development", goal: "Improving Academic performance of learners", plan: "Apply appropriate content and pedagogical knowledge within curriculum teaching areas", kpi: "All the lesson plans contain appropriate content and pedagogy" },
+            { id: 4, area: "Cerebral Area of development", goal: "Improving Academic performance of learners", plan: "Apply range of teaching strategies that develop learner's higher order thinking skills", kpi: "All the lesson plans contain relevant strategies that develop learner's higher order thinking skills" },
+            { id: 5, area: "Cerebral Area of development", goal: "Improving Academic performance of learners", plan: "Plan, manage and implement developmentally sequenced teaching and learning processes to meet curriculum requirement", kpi: "Lesson plans are prepared consisting of all the required components and uploaded in the motherboard" },
+            { id: 6, area: "Cerebral Area of development", goal: "Improving Academic performance of learners", plan: "Support for learner participation", kpi: "Maintain supportive learning environment that nurture & inspire learners to participate, cooperate and collaborate in teaching and learning process." },
+            { id: 7, area: "Cerebral Area of development", goal: "Improving Academic performance of learners", plan: "Diversity of learners gender needs, interests and abilities are prioritized", kpi: "Apply differentiated teaching strategies that suit learners' gender, needs, interests across full range" },
+            { id: 8, area: "Cerebral Area of development", goal: "Improving Academic performance of learners", plan: "Regularly monitor student attendance", kpi: "Ensure average of 90% attendance for students" },
+            { id: 9, area: "Cerebral Area of development", goal: "Enhance and implement professional development programs(PD)", plan: "Attend and facilitate subject based professional development (PD) programs", kpi: "Attended minimum of 20 hours PD and facilitated at least 1 PD session in a year" },
+            { id: 10, area: "Cerebral Area of development", goal: "Enriching assessment & reporting", plan: "Design & utilization of classroom assessment strategies", kpi: "Design, select, organize and use diagnostic and formative assessment strategies consistent with requirements" },
+            { id: 11, area: "Cerebral Area of development", goal: "Enriching assessment & reporting", plan: "Monitoring and evaluation of learner progress and achievement", kpi: "Monitor and evaluate learner progress and achievement using learner attainment data" },
+            { id: 12, area: "Cerebral Area of development", goal: "Enriching assessment & reporting", plan: "Use assessment data to enhance teaching", kpi: "Assessment and reports are updated in the motherboard" },
+            { id: 13, area: "Cerebral Area of development", goal: "Mentoring session with supervisor", plan: "Attend coaching & mentoring session with supervisor", kpi: "Attended at least 4 coaching and mentoring sessions with the supervisor per year for feedback & recommendations" },
+            { id: 14, area: "Cerebral Area of development", goal: "Implement research informed teaching", plan: "Carry out action research to implement research based practices", kpi: "Lesson plans indicate at least 5 new teaching and learning ideas applied during subject delivery" },
+            { id: 15, area: "Cerebral Area of development", goal: "Ensuring effective use of ICT tools and technique", plan: "Make effective use of ICT tools and techniques", kpi: "ICT tools and techniques are used to deliver sessions for at least 20% of assigned work" },
+            { id: 16, area: "Cerebral Area of development", goal: "Ensuring effective use of ICT tools and technique", plan: "Optimal platform usage", kpi: "The various components in the motherboard are optimally utilized" },
+
+            { id: 17, area: "Social Area of development", goal: "Engaging with stakeholders", plan: "Engage parents/guardians and community in the educative process", kpi: "Conducted/participated in parent-teacher meetings minimum of twice a year" },
+            { id: 18, area: "Social Area of development", goal: "Engaging with stakeholders", plan: "Collaborate with colleagues to design and develop cross pollinated learning experiences", kpi: "At least five cross pollinated learning experiences designed and delivered" },
+            { id: 19, area: "Social Area of development", goal: "Engaging with stakeholders", plan: "Conduct interactive learning environments", kpi: "Learning showcases are conducted to enrich learners' understanding and abilities" },
+            { id: 20, area: "Social Area of development", goal: "Strengthen other educational programmes", plan: "Plan, conduct or attend activities/scouting/literary/cultural/other activities", kpi: "Participates in all activities organized by the school" },
+
+            { id: 21, area: "Emotional Area of development", goal: "Creating conducive school environment maintained", plan: "Maintain supportive learning environment that nurtures and inspires learners", kpi: "Implemented feedback from the school feedback system report" },
+            { id: 22, area: "Emotional Area of development", goal: "Creating conducive school environment maintained", plan: "Safe and protective learning environment", kpi: "Maintain safe and protective environment in adherence to relevant policies and regulations" },
+            { id: 23, area: "Emotional Area of development", goal: "Creating conducive school environment maintained", plan: "Understanding the learners better", kpi: "Learners' backstories are updated and continuous support is provided for growth" },
+
+            { id: 24, area: "Spiritual Area of development", goal: "Raising bar (Personal growth and development)", plan: "Take ownership of personal development", kpi: "All the roadmaps are created for the academic year and mindfully followed for the holistic growth to raise the bar of both self and mentees" },
+            { id: 25, area: "Spiritual Area of development", goal: "Raising bar (Personal growth and development)", plan: "Professional reflection and learning", kpi: "Professional reflection is updated in the motherboard and there is continuous learning and growth from the roadmap" },
+            { id: 26, area: "Spiritual Area of development", goal: "Raising bar (Personal growth and development)", plan: "Understanding school policies and procedures", kpi: "Consistently comply with school policies and procedures for harmonious relationships with stakeholders in implementing school programs" },
+            { id: 27, area: "Spiritual Area of development", goal: "Raising bar (Personal growth and development)", plan: "Upholding ethics and conducts", kpi: "Consistently maintain high moral principles and be a role model" },
+            { id: 28, area: "Spiritual Area of development", goal: "Raising bar (Personal growth and development)", plan: "Embracing the philosophy of teaching profession", kpi: "Accept the philosophy of teaching profession with positive attitude" },
+
+            { id: 29, area: "Physical area of Development", goal: "Strengthen physical area of development", plan: "Plan, conduct or participate in health, sports and other physical activities", kpi: "Participate in all activities organized by the school" },
+            { id: 30, area: "Physical area of Development", goal: "Strengthen physical area of development", plan: "Integrate physical activities into classroom breaks and routines", kpi: "Include short physical activities in daily classroom routines" },
+            { id: 31, area: "Physical area of Development", goal: "Strengthen physical area of development", plan: "Regularly assess and report on learners or mentees physical development", kpi: "Value talks are given to the students on the physical area of development" },
+            { id: 32, area: "Physical area of Development", goal: "Strengthen physical area of development", plan: "Act as a role model to the learners and encourage everyone to maintain physical fitness", kpi: "Actively participated in the morning aerobic sessions and other fitness programs" }
+        ];
+
+        async function fetchCloudState() {
+            const res = await fetch(GOOGLE_DB_SCRIPT_URL + "?t=" + Date.now());
+            const json = await res.json();
+            if (json.ok) {
+                cloudUsersDB = json.users || {};
+                cloudSubmissionsDB = json.submissions || [];
+                localStorage.setItem('appraisal_secure_db', JSON.stringify(cloudUsersDB));
+                localStorage.setItem('local_monkey_mirror', JSON.stringify(cloudSubmissionsDB));
+                return true;
+            }
+            return false;
+        }
+
+        async function postCloudAction(payload) {
+            const res = await fetch(GOOGLE_DB_SCRIPT_URL, {
+                method: "POST",
+                headers: { "Content-Type": "text/plain;charset=utf-8" },
+                body: JSON.stringify(payload)
+            });
+            return await res.json();
+        }
+
+        async function manualRefreshFromDB() {
+            try {
+                await fetchCloudState();
+                if (loggedInUser) {
+                    if (isSupervisorRole(loggedInUser.role)) {
+                        const currentSelection = document.getElementById('staffSubmissionDropdown').value;
+                        buildStaffCacheDropdown();
+                        if (currentSelection) {
+                            document.getElementById('staffSubmissionDropdown').value = currentSelection;
+                            loadStaffSubmissionToForm(currentSelection);
+                        }
+                    } else {
+                        loadExistingStaffRecordIfReviewed(loggedInUser.name);
+                    }
+                }
+                alert("Latest records loaded from Google Sheet database!");
+            } catch (err) {
+                alert("Refresh error: " + err.message);
+            }
+        }
+
+        function getCategoryLabel(role) {
+            if (role === 'NonTeaching') return 'Non-Teaching Staff';
+            if (role === 'Teacher') return 'Teacher';
+            if (role === 'Principal') return 'Principal';
+            if (role === 'VicePrincipal') return 'Vice Principal';
+            return role || '';
+        }
+
+        function isSupervisorRole(role) {
+            return role === 'Principal' || role === 'VicePrincipal';
+        }
+
+        function initAppraisalStructureTable() {
+            const tbody = document.getElementById('appraisalTableBody');
+            tbody.innerHTML = "";
+
+            let areaSpanCounts = {};
+            let goalSpanCounts = {};
+
+            appraisalDataset.forEach(row => {
+                areaSpanCounts[row.area] = (areaSpanCounts[row.area] || 0) + 1;
+                goalSpanCounts[row.goal] = (goalSpanCounts[row.goal] || 0) + 1;
+            });
+
+            let trackArea = {};
+            let trackGoal = {};
+
+            appraisalDataset.forEach((row) => {
+                let tr = document.createElement('tr');
+
+                let tdNum = document.createElement('td');
+                tdNum.innerText = row.id;
+                tr.appendChild(tdNum);
+
+                if (!trackArea[row.area]) {
+                    let tdArea = document.createElement('td');
+                    tdArea.className = "focus-header";
+                    tdArea.rowSpan = areaSpanCounts[row.area];
+                    tdArea.innerHTML = `<strong>${row.area}</strong>`;
+                    tr.appendChild(tdArea);
+                    trackArea[row.area] = true;
+                }
+
+                if (!trackGoal[row.goal]) {
+                    let tdGoal = document.createElement('td');
+                    tdGoal.rowSpan = goalSpanCounts[row.goal];
+                    tdGoal.innerText = row.goal;
+                    tr.appendChild(tdGoal);
+                    trackGoal[row.goal] = true;
+                }
+
+                let tdPlan = document.createElement('td');
+                tdPlan.innerText = row.plan;
+                tr.appendChild(tdPlan);
+
+                let tdKpi = document.createElement('td');
+                tdKpi.innerText = row.kpi;
+                tr.appendChild(tdKpi);
+
+                let tdStaff = document.createElement('td');
+                tdStaff.className = "staff-field";
+                tdStaff.innerHTML = `
+                    <textarea name="Row${row.id}_Staff_Appraisal" id="Row${row.id}_Staff_Appraisal" class="s-input" rows="3" placeholder="Type individual entry..."></textarea>
+                    <label style="margin-top:6px; font-size:11px; display:block; font-weight:bold;">Evidence Link:</label>
+                    <input type="url" name="Row${row.id}_Evidence_Link" id="Row${row.id}_Evidence_Link" class="s-input" placeholder="https://drive.google.com/...">
+                    <a id="link_Row${row.id}" class="view-link" href="#" target="_blank" style="display:none;">↗ View Attachment</a>
+                `;
+                tr.appendChild(tdStaff);
+
+                let tdSupervisor = document.createElement('td');
+                tdSupervisor.className = "supervisor-col";
+                tdSupervisor.innerHTML = `
+                    <textarea name="Row${row.id}_Supervisor_Report" id="Row${row.id}_Supervisor_Report" class="sup-input" rows="3" placeholder="Supervisor remarks..."></textarea>
+                    <input type="text" name="Row${row.id}_Rating" id="Row${row.id}_Rating" class="sup-input" placeholder="Rating (e.g. Good)" style="margin:6px 0;">
+                    <input type="text" name="Row${row.id}_Points" id="Row${row.id}_Points" class="sup-input sup-points" placeholder="Points (Max 4)" oninput="calculateTotalPoints()">
+                `;
+                tr.appendChild(tdSupervisor);
+
+                tbody.appendChild(tr);
+            });
+
+            calculateTotalPoints();
+        }
+
+        function setSupervisorColumnVisibility(showSupervisor) {
+            document.querySelectorAll('.supervisor-col').forEach(el => {
+                if (showSupervisor) {
+                    el.classList.remove('hidden-col');
+                } else {
+                    el.classList.add('hidden-col');
+                }
+            });
+
+            const pointsBox = document.getElementById('totalPointsSummary');
+            pointsBox.style.display = showSupervisor ? 'flex' : 'none';
+        }
+
+        function formatNumber(val) {
+            return Number.isInteger(val) ? String(val) : val.toFixed(2).replace(/\.?0+$/, '');
+        }
+
+        function calculateTotalPoints() {
+            let sum = 0;
+
+            for (let i = 1; i <= 32; i++) {
+                const ptsEl = document.getElementById(`Row${i}_Points`);
+                if (ptsEl && !ptsEl.closest('.hidden-col') && ptsEl.value.trim() !== "") {
+                    const num = parseFloat(ptsEl.value.trim());
+                    if (!isNaN(num)) sum += num;
+                }
+            }
+
+            const percent = (sum / MAX_POINTS) * 100;
+            const percentStr = `${formatNumber(percent)}%`;
+
+            document.getElementById('supervisorTotalDisplay').innerText = `${formatNumber(sum)} / ${MAX_POINTS}`;
+            document.getElementById('finalPercentageDisplay').innerText = percentStr;
+
+            document.getElementById('hiddenSupervisorTotalPoints').value = formatNumber(sum);
+            document.getElementById('hiddenSupervisorPercentage').value = percentStr;
+        }
+
+        function showPage(pageId) {
+            document.getElementById('registerPage').style.display = 'none';
+            document.getElementById('loginPage').style.display = 'none';
+            document.getElementById('dashboardPage').style.display = 'none';
+            document.getElementById(pageId).style.display = 'block';
+        }
+
+        document.getElementById('registerForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const name = document.getElementById('regName').value.trim();
+            const positionTitle = document.getElementById('regPosition').value.trim();
+            const eid = document.getElementById('regEid').value.trim();
+            const username = document.getElementById('regUsername').value.trim();
+            const password = document.getElementById('regPassword').value;
+            const role = document.getElementById('regRole').value;
+            const alertBox = document.getElementById('registerAlert');
+            const regBtn = document.getElementById('regSubmitBtn');
+
+            regBtn.disabled = true;
+            alertBox.innerHTML = '<div class="alert alert-info">Saving profile to Google Sheet database...</div>';
+
+            try {
+                const result = await postCloudAction({
+                    action: "REGISTER_USER",
+                    username,
+                    name,
+                    positionTitle,
+                    eid,
+                    password,
+                    role
+                });
+
+                if (!result.ok) {
+                    alertBox.innerHTML = `<div class="alert alert-danger">${result.error || "Registration failed!"}</div>`;
+                    regBtn.disabled = false;
+                    return;
+                }
+
+                await fetchCloudState();
+                alertBox.innerHTML = '<div class="alert alert-success">Profile saved to Google Sheet database! Redirecting to login...</div>';
+                setTimeout(() => {
+                    alertBox.innerHTML = '';
+                    document.getElementById('registerForm').reset();
+                    regBtn.disabled = false;
+                    showPage('loginPage');
+                }, 1100);
+            } catch (err) {
+                alertBox.innerHTML = `<div class="alert alert-danger">${err.message}</div>`;
+                regBtn.disabled = false;
+            }
+        });
+
+        document.getElementById('loginForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const username = document.getElementById('loginUsername').value.trim();
+            const password = document.getElementById('loginPassword').value;
+            const alertBox = document.getElementById('loginAlert');
+            const loginBtn = document.getElementById('loginSubmitBtn');
+
+            loginBtn.disabled = true;
+            alertBox.innerHTML = '<div class="alert alert-info">Checking credentials in Google Sheet database...</div>';
+
+            try {
+                await fetchCloudState();
+                let users = Object.keys(cloudUsersDB).length ? cloudUsersDB : (JSON.parse(localStorage.getItem('appraisal_secure_db')) || {});
+
+                if (users[username] && users[username].password === password) {
+                    loggedInUser = users[username];
+                    loggedInUser.username = username;
+
+                    document.getElementById('userDisplayName').innerText = loggedInUser.name;
+                    alertBox.innerHTML = '';
+                    document.getElementById('loginForm').reset();
+                    loginBtn.disabled = false;
+
+                    enforceSecurityDashboardRules();
+                    showPage('dashboardPage');
+                } else {
+                    alertBox.innerHTML = '<div class="alert alert-danger">Access Denied: Invalid credentials!</div>';
+                    loginBtn.disabled = false;
+                }
+            } catch (err) {
+                alertBox.innerHTML = `<div class="alert alert-danger">Login error: ${err.message}</div>`;
+                loginBtn.disabled = false;
+            }
+        });
+
+        function enforceSecurityDashboardRules() {
+            const staffInputs = document.querySelectorAll('.s-input');
+            const supervisorInputs = document.querySelectorAll('.sup-input');
+            const headerInputs = document.querySelectorAll('.excel-meta-input:not([readonly])');
+            const badge = document.getElementById('viewBadge');
+            const contextText = document.getElementById('contextInstruction');
+            const submitBtn = document.getElementById('submitBtnText');
+            const supervisorPanel = document.getElementById('supervisorControlPanel');
+            const supervisorPanelLabel = document.getElementById('supervisorPanelLabel');
+            const reviewToggle = document.getElementById('toggleReviewBtn');
+
+            document.getElementById('metaDate').value = new Date().toLocaleString();
+            staffReviewModeActive = false;
+            reviewToggle.innerText = "See Supervisor Rating";
+
+            staffInputs.forEach(el => el.value = "");
+            supervisorInputs.forEach(el => el.value = "");
+
+            if (!isSupervisorRole(loggedInUser.role)) {
+                const catLabel = getCategoryLabel(loggedInUser.role);
+                badge.innerText = `Authorized Account: ${catLabel}`;
+                badge.style.backgroundColor = loggedInUser.role === 'NonTeaching' ? "#2b6cb0" : "#3182ce";
+                contextText.innerHTML = `<strong>${catLabel} Workspace Active:</strong> Confirm Name, Category, Position Title, EID, and Appraisal Period (2026) at top, then enter responses across all 32 items.`;
+                submitBtn.innerText = "Submit";
+                submitBtn.style.display = "block";
+
+                document.getElementById('headerStaffName').value = loggedInUser.name || "";
+                document.getElementById('headerStaffCategory').value = catLabel;
+                document.getElementById('headerPositionTitle').value = loggedInUser.positionTitle || "";
+                document.getElementById('headerEid').value = loggedInUser.eid || "";
+                document.getElementById('headerAppraisalPeriod').value = "2026";
+                document.getElementById('headerRatedBy').value = "";
+
+                document.getElementById('metaStaffName').value = loggedInUser.name;
+                document.getElementById('metaStaffCategory').value = catLabel;
+                document.getElementById('metaSubmissionId').value = 'APP-' + Math.floor(100000 + Math.random() * 900000);
+                document.getElementById('metaRoleActive').value = "STAFF_SUBMITTED";
+
+                supervisorPanel.style.display = "none";
+                reviewToggle.style.display = "inline-block";
+
+                setSupervisorColumnVisibility(false);
+
+                headerInputs.forEach(el => el.removeAttribute('disabled'));
+                staffInputs.forEach(el => el.removeAttribute('disabled'));
+                supervisorInputs.forEach(el => el.setAttribute('disabled', 'true'));
+                document.querySelectorAll('.view-link').forEach(el => el.style.display = 'none');
+
+                loadExistingStaffRecordIfReviewed(loggedInUser.name);
+            } else {
+                const supLabel = getCategoryLabel(loggedInUser.role);
+                badge.innerText = `Supervisor Access: ${supLabel}`;
+                badge.style.backgroundColor = loggedInUser.role === 'Principal' ? "#dd6b20" : "#2b6cb0";
+                supervisorPanelLabel.innerText = `${supLabel} (Supervisor) — Select Teacher or Non-Teaching Staff Record for Rating (Max 4 per row = 128):`;
+                contextText.innerHTML = `<strong>Supervisor Rating Panel (${supLabel}):</strong> Select any Teacher or Non-Teaching Staff submission below and enter remarks, rating, and points (max 4 per row out of 128, converted to 100%).`;
+                submitBtn.innerText = "Submit";
+                submitBtn.style.display = "block";
+
+                document.getElementById('headerStaffName').value = "";
+                document.getElementById('headerStaffCategory').value = "";
+                document.getElementById('headerPositionTitle').value = "";
+                document.getElementById('headerEid').value = "";
+                document.getElementById('headerAppraisalPeriod').value = "2026";
+                document.getElementById('headerRatedBy').value = `${supLabel} (${loggedInUser.name})`;
+
+                document.getElementById('metaSupervisorName').value = loggedInUser.name;
+                document.getElementById('metaSupervisorRole').value = supLabel;
+                document.getElementById('metaRoleActive').value = "SUPERVISOR_REVIEWED";
+
+                supervisorPanel.style.display = "block";
+                reviewToggle.style.display = "none";
+
+                setSupervisorColumnVisibility(true);
+
+                headerInputs.forEach(el => el.setAttribute('disabled', 'true'));
+                staffInputs.forEach(el => el.setAttribute('disabled', 'true'));
+                supervisorInputs.forEach(el => el.removeAttribute('disabled'));
+
+                buildStaffCacheDropdown();
+                calculateTotalPoints();
+            }
+        }
+
+        function toggleStaffReviewFields() {
+            const supervisorInputs = document.querySelectorAll('.sup-input');
+            const submitBtn = document.getElementById('submitBtnText');
+            const contextText = document.getElementById('contextInstruction');
+
+            if (!staffReviewModeActive) {
+                staffReviewModeActive = true;
+                document.getElementById('toggleReviewBtn').innerText = "Switch Back to Data Entry";
+                submitBtn.style.display = "none";
+                contextText.innerHTML = "<strong>👀 Viewing Supervisor Rating:</strong> Showing Supervisor remarks, ratings, total points out of 128, and percentage out of 100%.";
+                setSupervisorColumnVisibility(true);
+                loadExistingStaffRecordIfReviewed(loggedInUser.name);
+            } else {
+                staffReviewModeActive = false;
+                document.getElementById('toggleReviewBtn').innerText = "See Supervisor Rating";
+                submitBtn.style.display = "block";
+                const catLabel = getCategoryLabel(loggedInUser.role);
+                contextText.innerHTML = `<strong>${catLabel} Workspace Active:</strong> Confirm Name, Category, Position Title, EID, and Appraisal Period (2026) at top, then enter responses across all 32 items.`;
+                supervisorInputs.forEach(el => el.value = "");
+                setSupervisorColumnVisibility(false);
+                calculateTotalPoints();
+            }
+        }
+
+        function applyHeaderInfoToForm(headerInfo, fallbackName, fallbackCategory, ratedByLabel) {
+            document.getElementById('headerStaffName').value = (headerInfo && headerInfo.name) || fallbackName || "";
+            document.getElementById('headerStaffCategory').value = (headerInfo && headerInfo.category) || fallbackCategory || "";
+            document.getElementById('headerPositionTitle').value = (headerInfo && headerInfo.positionTitle) || "";
+            document.getElementById('headerEid').value = (headerInfo && headerInfo.eid) || "";
+            document.getElementById('headerAppraisalPeriod').value = (headerInfo && headerInfo.appraisalPeriod) || "2026";
+            document.getElementById('headerRatedBy').value = ratedByLabel || (headerInfo && headerInfo.ratedBy) || "";
+        }
+
+        function loadExistingStaffRecordIfReviewed(staffName) {
+            let cachedSubmissions = cloudSubmissionsDB.length ? cloudSubmissionsDB : (JSON.parse(localStorage.getItem('local_monkey_mirror')) || []);
+            let matchedRecord = cachedSubmissions.find(s => s.name === staffName);
+
+            if (matchedRecord) {
+                document.getElementById('metaSubmissionId').value = matchedRecord.id;
+                applyHeaderInfoToForm(
+                    matchedRecord.header,
+                    matchedRecord.name,
+                    matchedRecord.category,
+                    matchedRecord.ratedBy || ""
+                );
+
+                for (let i = 1; i <= 32; i++) {
+                    let fieldAppraisal = `Row${i}_Staff_Appraisal`;
+                    let fieldLink = `Row${i}_Evidence_Link`;
+
+                    if (matchedRecord.data[fieldAppraisal]) {
+                        document.getElementById(fieldAppraisal).value = matchedRecord.data[fieldAppraisal];
+                    }
+                    if (matchedRecord.data[fieldLink]) {
+                        document.getElementById(fieldLink).value = matchedRecord.data[fieldLink];
+                        let anchor = document.getElementById(`link_Row${i}`);
+                        if (anchor) {
+                            anchor.href = matchedRecord.data[fieldLink];
+                            anchor.style.display = 'inline-block';
+                        }
+                    }
+
+                    if (staffReviewModeActive) {
+                        if (matchedRecord.data[`Row${i}_Supervisor_Report`]) document.getElementById(`Row${i}_Supervisor_Report`).value = matchedRecord.data[`Row${i}_Supervisor_Report`];
+                        if (matchedRecord.data[`Row${i}_Rating`]) document.getElementById(`Row${i}_Rating`).value = matchedRecord.data[`Row${i}_Rating`];
+                        if (matchedRecord.data[`Row${i}_Points`]) document.getElementById(`Row${i}_Points`).value = matchedRecord.data[`Row${i}_Points`];
+                    }
+                }
+            }
+            calculateTotalPoints();
+        }
+
+        function buildStaffCacheDropdown() {
+            const dropdown = document.getElementById('staffSubmissionDropdown');
+            dropdown.innerHTML = '<option value="">-- Choose Teacher or Non-Teaching Record --</option>';
+
+            let cachedSubmissions = cloudSubmissionsDB.length ? cloudSubmissionsDB : (JSON.parse(localStorage.getItem('local_monkey_mirror')) || []);
+            cachedSubmissions.forEach((sub) => {
+                const statusLabel = sub.status === 'SUPERVISOR_REVIEWED'
+                    ? `[Rated by ${sub.ratedBy || 'Supervisor'}]`
+                    : "[Pending Supervisor Rating]";
+                const catPart = sub.category ? ` [${sub.category}]` : "";
+                const eidPart = sub.header && sub.header.eid ? ` | EID: ${sub.header.eid}` : "";
+
+                let elementOption = document.createElement('option');
+                elementOption.value = sub.id;
+                elementOption.innerText = `${statusLabel}${catPart} ${sub.name}${eidPart} (ID: ${sub.id})`;
+                dropdown.appendChild(elementOption);
+            });
+        }
+
+        function loadStaffSubmissionToForm(submissionId) {
+            document.querySelectorAll('.s-input, .sup-input').forEach(el => el.value = "");
+            document.querySelectorAll('.view-link').forEach(el => el.style.display = 'none');
+
+            const supLabel = getCategoryLabel(loggedInUser.role);
+            const activeRatedBy = `${supLabel} (${loggedInUser.name})`;
+
+            if (!submissionId) {
+                document.getElementById('headerStaffName').value = "";
+                document.getElementById('headerStaffCategory').value = "";
+                document.getElementById('headerPositionTitle').value = "";
+                document.getElementById('headerEid').value = "";
+                document.getElementById('headerRatedBy').value = activeRatedBy;
+                calculateTotalPoints();
+                return;
+            }
+
+            let cachedSubmissions = cloudSubmissionsDB.length ? cloudSubmissionsDB : (JSON.parse(localStorage.getItem('local_monkey_mirror')) || []);
+            let targetRecord = cachedSubmissions.find(s => s.id === submissionId);
+
+            if (targetRecord) {
+                document.getElementById('metaSubmissionId').value = targetRecord.id;
+                document.getElementById('metaStaffName').value = targetRecord.name;
+                document.getElementById('metaStaffCategory').value = targetRecord.category || "";
+                applyHeaderInfoToForm(targetRecord.header, targetRecord.name, targetRecord.category, activeRatedBy);
+
+                for (let i = 1; i <= 32; i++) {
+                    let fieldAppraisal = `Row${i}_Staff_Appraisal`;
+                    let fieldLink = `Row${i}_Evidence_Link`;
+
+                    if (targetRecord.data[fieldAppraisal]) document.getElementById(fieldAppraisal).value = targetRecord.data[fieldAppraisal];
+                    if (targetRecord.data[fieldLink]) {
+                        document.getElementById(fieldLink).value = targetRecord.data[fieldLink];
+                        let anchor = document.getElementById(`link_Row${i}`);
+                        if (anchor) {
+                            anchor.href = targetRecord.data[fieldLink];
+                            anchor.style.display = 'inline-block';
+                        }
+                    }
+
+                    if (targetRecord.data[`Row${i}_Supervisor_Report`]) document.getElementById(`Row${i}_Supervisor_Report`).value = targetRecord.data[`Row${i}_Supervisor_Report`];
+                    if (targetRecord.data[`Row${i}_Rating`]) document.getElementById(`Row${i}_Rating`).value = targetRecord.data[`Row${i}_Rating`];
+                    if (targetRecord.data[`Row${i}_Points`]) document.getElementById(`Row${i}_Points`).value = targetRecord.data[`Row${i}_Points`];
+                }
+            }
+            calculateTotalPoints();
+        }
+
+        async function postToEndpointIfConfigured(url, payloadObj) {
+            if (!url) return false;
+            const formData = new URLSearchParams();
+            Object.entries(payloadObj).forEach(([k, v]) => formData.append(k, v ?? ""));
+            await fetch(url, {
+                method: "POST",
+                mode: "no-cors",
+                headers: { "Content-Type": "application/x-www-form-urlencoded" },
+                body: formData.toString()
+            });
+            return true;
+        }
+
+        document.getElementById('appraisalForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            if (!loggedInUser) return;
+
+            const submitBtn = document.getElementById('submitBtnText');
+            submitBtn.disabled = true;
+            submitBtn.innerText = "Saving...";
+
+            try {
+                await fetchCloudState();
+                calculateTotalPoints();
+
+                let cachedSubmissions = cloudSubmissionsDB.length ? cloudSubmissionsDB : (JSON.parse(localStorage.getItem('local_monkey_mirror')) || []);
+                let workingSubmissionId = document.getElementById('metaSubmissionId').value;
+                const timestamp = new Date().toLocaleString();
+
+                const headerMeta = {
+                    name: document.getElementById('headerStaffName').value.trim(),
+                    category: document.getElementById('headerStaffCategory').value.trim(),
+                    positionTitle: document.getElementById('headerPositionTitle').value.trim(),
+                    eid: document.getElementById('headerEid').value.trim(),
+                    appraisalPeriod: document.getElementById('headerAppraisalPeriod').value.trim() || "2026",
+                    ratedBy: document.getElementById('headerRatedBy').value.trim()
+                };
+
+                if (!isSupervisorRole(loggedInUser.role)) {
+                    const catLabel = getCategoryLabel(loggedInUser.role);
+                    headerMeta.category = headerMeta.category || catLabel;
+
+                    let dataPayload = {};
+                    for (let i = 1; i <= 32; i++) {
+                        dataPayload[`Row${i}_Staff_Appraisal`] = document.getElementById(`Row${i}_Staff_Appraisal`).value;
+                        dataPayload[`Row${i}_Evidence_Link`] = document.getElementById(`Row${i}_Evidence_Link`).value;
+                    }
+
+                    const existing = cachedSubmissions.find(s => s.name === loggedInUser.name);
+                    if (existing) {
+                        workingSubmissionId = existing.id;
+                        dataPayload = { ...existing.data, ...dataPayload };
+                    }
+
+                    const freshSubmissionEntry = {
+                        id: workingSubmissionId,
+                        name: loggedInUser.name,
+                        category: catLabel,
+                        ratedBy: existing ? existing.ratedBy || "" : "",
+                        header: headerMeta,
+                        status: existing ? existing.status : "STAFF_SUBMITTED",
+                        totalPoints: existing ? existing.totalPoints || "0" : "0",
+                        percentage: existing ? existing.percentage || "0%" : "0%",
+                        data: dataPayload
+                    };
+
+                    const dbRes = await postCloudAction({
+                        action: "SAVE_APPRAISAL",
+                        ...freshSubmissionEntry
+                    });
+
+                    if (!dbRes.ok) throw new Error(dbRes.error || "Cloud save failed");
+
+                    await postToEndpointIfConfigured(SHEETMONKEY_STAFF_URL, {
+                        Submission_ID: workingSubmissionId,
+                        Staff_Name: headerMeta.name || loggedInUser.name,
+                        Staff_Category: catLabel,
+                        Position_Title: headerMeta.positionTitle,
+                        EID: headerMeta.eid,
+                        Appraisal_Period: headerMeta.appraisalPeriod,
+                        Timestamp: timestamp,
+                        Submission_Status: "STAFF_SUBMITTED",
+                        ...dataPayload
+                    });
+
+                    await fetchCloudState();
+                    alert("Self-Appraisal details saved to Google Sheet database! Principal and Vice Principal can now view it on their PCs.");
+                } else {
+                    let targetIndex = cachedSubmissions.findIndex(s => s.id === workingSubmissionId);
+                    if (targetIndex === -1) {
+                        alert("Please select a submitted Teacher or Non-Teaching Staff record from the dropdown first.");
+                        submitBtn.disabled = false;
+                        submitBtn.innerText = "Submit";
+                        return;
+                    }
+
+                    const supLabel = getCategoryLabel(loggedInUser.role);
+                    const ratedByLabel = `${supLabel} (${loggedInUser.name})`;
+
+                    let supervisorPayload = {};
+                    for (let i = 1; i <= 32; i++) {
+                        const rep = document.getElementById(`Row${i}_Supervisor_Report`).value;
+                        const rat = document.getElementById(`Row${i}_Rating`).value;
+                        const pts = document.getElementById(`Row${i}_Points`).value;
+
+                        cachedSubmissions[targetIndex].data[`Row${i}_Supervisor_Report`] = rep;
+                        cachedSubmissions[targetIndex].data[`Row${i}_Rating`] = rat;
+                        cachedSubmissions[targetIndex].data[`Row${i}_Points`] = pts;
+
+                        supervisorPayload[`Row${i}_Supervisor_Report`] = rep;
+                        supervisorPayload[`Row${i}_Rating`] = rat;
+                        supervisorPayload[`Row${i}_Points`] = pts;
+                    }
+
+                    const recHeader = cachedSubmissions[targetIndex].header || headerMeta;
+                    recHeader.ratedBy = ratedByLabel;
+                    cachedSubmissions[targetIndex].header = recHeader;
+                    cachedSubmissions[targetIndex].ratedBy = ratedByLabel;
+                    cachedSubmissions[targetIndex].status = "SUPERVISOR_REVIEWED";
+                    cachedSubmissions[targetIndex].totalPoints = document.getElementById('hiddenSupervisorTotalPoints').value;
+                    cachedSubmissions[targetIndex].percentage = document.getElementById('hiddenSupervisorPercentage').value;
+                    document.getElementById('headerRatedBy').value = ratedByLabel;
+
+                    const dbRes = await postCloudAction({
+                        action: "SAVE_APPRAISAL",
+                        ...cachedSubmissions[targetIndex]
+                    });
+
+                    if (!dbRes.ok) throw new Error(dbRes.error || "Supervisor save failed");
+
+                    await postToEndpointIfConfigured(SHEETMONKEY_SUPERVISOR_URL, {
+                        Submission_ID: workingSubmissionId,
+                        Staff_Name: cachedSubmissions[targetIndex].name,
+                        Staff_Category: cachedSubmissions[targetIndex].category || "",
+                        Position_Title: recHeader.positionTitle || "",
+                        EID: recHeader.eid || "",
+                        Appraisal_Period: recHeader.appraisalPeriod || "2026",
+                        Supervisor_Name: loggedInUser.name,
+                        Supervisor_Role: supLabel,
+                        Timestamp: timestamp,
+                        Submission_Status: "SUPERVISOR_REVIEWED",
+                        Supervisor_Total_Points: document.getElementById('hiddenSupervisorTotalPoints').value,
+                        Supervisor_Percentage_Out_Of_100: document.getElementById('hiddenSupervisorPercentage').value,
+                        Max_Possible_Points: MAX_POINTS,
+                        ...supervisorPayload
+                    });
+
+                    await fetchCloudState();
+                    buildStaffCacheDropdown();
+                    document.getElementById('staffSubmissionDropdown').value = workingSubmissionId;
+                    alert(`Supervisor Rating saved to Google Sheet database by ${ratedByLabel}: ${document.getElementById('supervisorTotalDisplay').innerText} (${document.getElementById('finalPercentageDisplay').innerText})!`);
+                }
+            } catch (err) {
+                alert("Error: " + err.message);
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerText = "Submit";
+            }
+        });
+
+        function logout() {
+            document.getElementById('appraisalForm').reset();
+            document.getElementById('headerAppraisalPeriod').value = "2026";
+            document.querySelectorAll('.view-link').forEach(el => el.style.display = 'none');
+            calculateTotalPoints();
+            loggedInUser = null;
+            showPage('loginPage');
+        }
+
+        initAppraisalStructureTable();
+        fetchCloudState().catch(() => {});
+    </script>
+</body>
+</html>
